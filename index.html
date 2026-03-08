@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Món Quà Nhỏ" />
+
+    <link rel="apple-touch-icon" href="assets/images/icons/couple.png" />
+    <link rel="icon" type="image/png" href="assets/images/icons/couple.png" />
+
+    <meta name="theme-color" content="#1b0a1c" />
+
+    <title>Món Quà Nhỏ</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" />
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div id="loading">
+        <span>Đang tải...</span>
+        <div id="progress-container">
+            <div id="progress"></div>
+        </div>
+    </div>
+
+    <div id="ui">
+        <div id="info"></div>
+    </div>
+
+    <div id="start-wrap">
+        <div id="start-label">Giữ để bắt đầu</div>
+        <svg viewBox="0 0 68 68">
+            <circle class="ring-pulse" cx="34" cy="34" r="28" />
+            <circle class="ring-track" cx="34" cy="34" r="26" />
+            <circle class="ring-fill" id="ring-fill" cx="34" cy="34" r="26" />
+        </svg>
+    </div>
+
+    <div id="transition-overlay"></div>
+
+    <!-- Passcode Screen -->
+    <div id="passcodeScreen">
+        <div class="passcode-bears">
+            <img src="assets/images/characters/bearflower.png" alt="" class="passcode-bear left" id="bearLeft">
+            <img src="assets/images/characters/bearflower.png" alt="" class="passcode-bear right" id="bearRight">
+            <img src="assets/images/icons/couple.png" alt="" class="passcode-couple-img">
+        </div>
+        <div class="hearts-passcode">
+            <div class="heart-fly">❤️</div>
+            <div class="heart-fly">❤️</div>
+            <div class="heart-fly">❤️</div>
+            <div class="heart-fly">❤️</div>
+            <div class="heart-fly">❤️</div>
+            <div class="heart-fly">❤️</div>
+            <div class="heart-fly">❤️</div>
+            <div class="heart-fly">❤️</div>
+            <div class="heart-fly">❤️</div>
+            <div class="heart-fly">❤️</div>
+        </div>
+        <div class="passcode-title">Nhập mật khẩu</div>
+        <div class="passcode-subtitle">Mở món quà đặc biệt</div>
+        <div class="passcode-dots" id="passcodeDots">
+            <div class="passcode-dot"></div>
+            <div class="passcode-dot"></div>
+            <div class="passcode-dot"></div>
+            <div class="passcode-dot"></div>
+        </div>
+        <div class="passcode-keypad">
+            <button class="passcode-btn" data-num="1">1</button>
+            <button class="passcode-btn" data-num="2">2</button>
+            <button class="passcode-btn" data-num="3">3</button>
+            <button class="passcode-btn" data-num="4">4</button>
+            <button class="passcode-btn" data-num="5">5</button>
+            <button class="passcode-btn" data-num="6">6</button>
+            <button class="passcode-btn" data-num="7">7</button>
+            <button class="passcode-btn" data-num="8">8</button>
+            <button class="passcode-btn" data-num="9">9</button>
+            <button class="passcode-btn empty"></button>
+            <button class="passcode-btn" data-num="0">0</button>
+            <button class="passcode-btn empty"></button>
+        </div>
+        <button class="passcode-cancel" id="passcodeCancel">Hủy</button>
+    </div>
+
+    <!-- Cupid Letter Elements -->
+    <div id="cupid-letter-overlay">
+        <div class="cupid-space"></div>
+        <img src="assets/images/characters/bearwait.png" alt="" id="cupid-flying-img">
+    </div>
+    <img src="assets/images/letters/letterimage.png" alt="" id="letter-envelope-img">
+    <div id="cupid-letter-frame">
+        <div class="letter-butterfly-left">
+            <img src="assets/buomtrai.png" alt="">
+        </div>
+        <div class="letter-butterfly-right">
+            <img src="assets/buomphai.png" alt="">
+        </div>
+        <div class="letter-content"></div>
+        <div class="letter-image-wrap" id="letterImageWrap">
+            <img src="" alt="" class="letter-inline-image" id="letterInlineImage">
+            <div class="letter-image-caption"></div>
+        </div>
+        <div class="letter-bottom-bg"></div>
+    </div>
+
+    <!-- Sphere particles background -->
+    <div id="sphere-particles-bg"></div>
+
+    <!-- Sphere click hint -->
+    <div id="sphere-click-hint"></div>
+
+    <button type="button" id="btn-flying-corner">💌</button>
+
+    <canvas id="webglCanvas"></canvas>
+
+    <script src="app-config.js"></script>
+
+    <script>
+        window.DEFAULT_APP_CONFIG = {
+            appTitle: 'Món Quà Nhỏ',
+            appIcon: 'assets/images/icons/couple.png',
+            enableWebsiteInfo: true,
+            enablePasscode: false,
+            enableMorphEffect: true,
+            enableSphere: true,
+            enableSphereFlyingImages: true,
+            enableMeteorShower: true,
+            enableLetter: true,
+            passcode: '0308',
+            passcodeTitle: 'Nhập mật khẩu',
+            passcodeSubtitle: 'Mở món quà đặc biệt',
+            morphTexts: ['happy', 'women\'s day', 'em iu'],
+            particleImage: 'assets/pngegg.png',
+            sphereImages: [],
+            burstWishTexts: ['Chuc mung ngay quoc te phu nu', '8/3', 'Happy Women\'s Day', 'Chuc cac ban luon hanh phuc va vui ve'],
+            letter: {
+                text: 'Happy Women\'s Day!',
+                image: '',
+                caption: '♥'
+            },
+            bgMusic: 'assets/music/bgmucsic.mp3',
+            bgVolume: 0.55,
+            assetVersion: ''
+        };
+
+        function deepMergeConfig(base, override) {
+            const merged = Object.assign({}, base || {}, override || {});
+            merged.letter = Object.assign({}, base && base.letter || {}, override && override.letter || {});
+            return merged;
+        }
+
+        (function initLocalConfig() {
+            const customConfig = window.CUSTOM_APP_CONFIG || {};
+            const mergedConfig = deepMergeConfig(window.DEFAULT_APP_CONFIG, customConfig);
+            window.APP_CONFIG = mergedConfig;
+            window.APP_CONFIG_PROMISE = Promise.resolve(mergedConfig);
+        })();</script>
+
+
+
+    <script type="importmap">
+{
+"imports": {
+"three": "https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.module.js",
+"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.163.0/examples/jsm/",
+"simplex-noise": "https://cdn.skypack.dev/simplex-noise@4.0.1"
+}
+}
+</script>
+
+    <script type="module" src="main.js"></script>
+
+</body>
+
+</html>
